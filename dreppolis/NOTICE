@@ -1,0 +1,10 @@
+DRepPolis
+Copyright 2026 DRepPolis contributors
+
+This product includes software developed for DRepTalk
+(https://github.com/katomm/dreptalk.com), licensed under the Apache License,
+Version 2.0. Ported modules include wallet CIP-8 verification helpers, session
+and nonce patterns, and the Durable Object rate limiter design.
+
+Polis-style PCA / k-means clustering in src/lib/polis-math.ts is an independent
+TypeScript reimplementation and does not copy Polis (AGPL) source code.

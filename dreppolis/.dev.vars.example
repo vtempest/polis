@@ -1,0 +1,4 @@
+NEXTJS_ENV=development
+CARDANO_NETWORK=preprod
+# Optional: raises Koios rate limits for gov-action ingest
+# KOIOS_API_KEY=
