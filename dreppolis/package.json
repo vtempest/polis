@@ -1,0 +1,48 @@
+{
+  "name": "dreppolis",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply dreppolis --local",
+    "db:seed:local": "wrangler d1 execute dreppolis --local --file=./scripts/seed-dev.sql",
+    "build:worker": "opennextjs-cloudflare build && node scripts/patch-worker-entry.mjs",
+    "preview": "npm run build:worker && opennextjs-cloudflare preview",
+    "deploy": "npm run build:worker && opennextjs-cloudflare deploy",
+    "deploy:cron": "wrangler deploy -c worker-cron/wrangler.toml",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "@opennextjs/cloudflare": "^1.21.0",
+    "bech32": "^2.0.0",
+    "blakejs": "^1.2.1",
+    "cborg": "^7.0.0",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.173.1"
+  }
+}
